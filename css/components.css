@@ -1,0 +1,122 @@
+.vc-overlay-panel {
+  background: var(--vc-bg-panel);
+  backdrop-filter: var(--vc-backdrop-blur);
+  -webkit-backdrop-filter: var(--vc-backdrop-blur);
+  border: 1px solid var(--vc-border-color);
+  border-radius: var(--vc-border-radius);
+  box-shadow: var(--vc-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vc-panel-header {
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--vc-border-color);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.vc-panel-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vc-status-card {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.vc-progress-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.vc-progress-fill {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  transition: width 0.3s ease;
+}
+
+.vc-log-viewer {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  padding: 12px;
+  height: 120px;
+  overflow-y: auto;
+  font-family: 'Fira Code', 'Courier New', Courier, monospace;
+  font-size: 11px;
+  color: var(--vc-text-secondary);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+.vc-log-viewer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vc-log-viewer::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.vc-log-entry {
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: white;
+}
+
+.vc-btn-primary {
+  background: var(--vc-primary-color);
+}
+.vc-btn-primary:hover {
+  background: var(--vc-primary-hover);
+  transform: translateY(-1px);
+}
+
+.vc-btn-danger {
+  background: var(--vc-danger-color);
+}
+.vc-btn-danger:hover {
+  background: var(--vc-danger-hover);
+  transform: translateY(-1px);
+}
+
+.vc-btn-secondary {
+  background: var(--vc-secondary-color);
+}
+.vc-btn-secondary:hover {
+  background: var(--vc-secondary-hover);
+  transform: translateY(-1px);
+}
+
+.vc-is-disabled, button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
