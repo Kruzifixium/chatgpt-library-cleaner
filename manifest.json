@@ -9,23 +9,25 @@
     "48": "assets/icons/vault-clean-48.png",
     "128": "assets/icons/vault-clean-128.png"
   },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/vault-clean-16.png",
+      "48": "assets/icons/vault-clean-48.png"
+    },
+    "default_title": "Vault Clean Dashboard"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
   "permissions": [
-    "storage"
+    "storage",
+    "tabs"
   ],
   "host_permissions": [
     "https://chatgpt.com/*"
   ],
   "content_scripts": [
-    {
-      "matches": [
-        "https://chatgpt.com/*"
-      ],
-      "js": [
-        "entrypoints/main-loader.js"
-      ],
-      "run_at": "document_start",
-      "world": "MAIN"
-    },
     {
       "matches": [
         "https://chatgpt.com/*"

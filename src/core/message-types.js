@@ -31,7 +31,15 @@ export const MESSAGE_ACTIONS = Object.freeze({
   /** Execution error notification across bridge */
   BRIDGE_ERROR: 'BRIDGE_ERROR',
   /** Emitted by MAIN world when SPA history route changes */
-  HOST_ROUTE_CHANGED: 'HOST_ROUTE_CHANGED'
+  HOST_ROUTE_CHANGED: 'HOST_ROUTE_CHANGED',
+  /** Command from ISOLATED to MAIN to start capturing network requests */
+  CAPTURE_START: 'CAPTURE_START',
+  /** Command from ISOLATED to MAIN to stop capturing network requests */
+  CAPTURE_STOP: 'CAPTURE_STOP',
+  /** MAIN world confirms capture is ready */
+  CAPTURE_READY: 'CAPTURE_READY',
+  /** MAIN world emits captured network request data */
+  NETWORK_REQUEST_CAPTURED: 'NETWORK_REQUEST_CAPTURED'
 });
 
 /**

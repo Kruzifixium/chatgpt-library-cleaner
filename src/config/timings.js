@@ -29,7 +29,19 @@ export const DELAYS = Object.freeze({
   /** Delay before retrying failed DOM query operations */
   DOM_POLL_INTERVAL_MS: 200,
   /** Maximum total waiting time for DOM elements to appear */
-  DOM_POLL_TIMEOUT_MS: 5000
+  DOM_POLL_TIMEOUT_MS: 5000,
+  /** Delay between scroll steps during library scanning */
+  SCROLL_STEP_DELAY_MS: 80,
+  /** Short pause for DOM to settle after scrolling */
+  SCROLL_SETTLE_DELAY_MS: 250,
+  /** Delay before starting a cycle after page load */
+  CYCLE_START_DELAY_MS: 750,
+  /** Delay before page reload after a cycle */
+  RELOAD_DELAY_MS: 1000,
+  /** Timeout for waiting on the delete confirmation dialog */
+  DELETE_CONFIRM_TIMEOUT_MS: 120000,
+  /** Timeout for calibration network capture */
+  CALIBRATION_CAPTURE_TIMEOUT_MS: 30000
 });
 
 /**
@@ -39,13 +51,17 @@ export const DELAYS = Object.freeze({
  */
 export const TASK_LIMITS = Object.freeze({
   /** Maximum retry attempts allowed per individual deletion request */
-  MAX_RETRIES_PER_TASK: 3,
+  MAX_RETRIES_PER_TASK: 6,
   /** Maximum batch size of concurrent deletion promises allowed in flight */
-  MAX_CONCURRENT_DELETIONS: 2,
+  MAX_CONCURRENT_DELETIONS: 30,
   /** Exponential backoff multiplier factor */
   BACKOFF_MULTIPLIER: 2.0,
   /** Random jitter factor applied to backoff delays to prevent synchronized retries */
-  JITTER_FACTOR: 0.25
+  JITTER_FACTOR: 0.25,
+  /** Maximum cycles with no progress before auto-stopping */
+  MAX_NO_PROGRESS_CYCLES: 3,
+  /** Stable rounds threshold before concluding a scroll scan */
+  SCAN_STABLE_ROUNDS: 6
 });
 
 /**

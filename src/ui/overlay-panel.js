@@ -36,7 +36,7 @@ class OverlayPanel {
       className: UI_CLASSES.OVERLAY_PANEL,
       styles: {
         width: `${UI_LAYOUT.PANEL_WIDTH_PX}px`,
-        top: `${UI_LAYOUT.DEFAULT_OFFSET_TOP_PX}px`,
+        bottom: `${UI_LAYOUT.DEFAULT_OFFSET_BOTTOM_PX}px`,
         right: `${UI_LAYOUT.DEFAULT_OFFSET_RIGHT_PX}px`,
         zIndex: String(UI_Z_INDEX.FLOATING_PANEL),
         position: 'absolute',
@@ -143,7 +143,7 @@ class OverlayPanel {
         if (state === EXECUTION_STATES.PAUSED) {
           deletionEngine.resumeCleaning();
         } else {
-          deletionEngine.startCleaning(50); // Default batch limit
+          deletionEngine.startCleaning();
         }
       })
     );

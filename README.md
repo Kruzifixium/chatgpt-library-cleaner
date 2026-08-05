@@ -16,7 +16,7 @@ It captures authentic request headers in volatile memory without ever saving sen
 
 - **🛡️ Secure Token Interception**: Authenticates cross-world communication (`MAIN` execution world ↔ `ISOLATED` content script) using cryptographic single-use session tokens (`crypto.randomUUID()`).
 - **⚡ High-Performance REST Engine**: Executes direct asynchronous batch operations with adaptive rate limiting to prevent `HTTP 429` blocks, with zero UI thread blocking.
-- **🎨 Isolated Shadow DOM Overlay**: Renders a dark/light responsive interface hosted entirely inside a closed Shadow DOM (`attachShadow({ mode: 'closed' })`), rendering it completely immune to host CSS overrides and malicious DOM scraping.
+- **🎨 Isolated Shadow DOM Overlay**: Renders a dark/light responsive interface hosted entirely inside a closed Shadow DOM (`attachShadow({ mode: 'closed' })`), rendering it completely immune to host CSS overrides and malicious DOM scraping. Anchored intuitively to the bottom-right of the screen for non-intrusive access.
 - **🔄 SPA Route Aware Lifecycle**: Automatically detects Single Page Application (SPA) route changes across execution worlds, cleanly mounting/unmounting UI elements and aborting pending background operations without memory leaks.
 - **⏸️ Native AbortController Cancellation**: Allows immediate, clean user-triggered pauses or cancellations of all active network operations without leaving orphan requests in flight.
 - **📈 Cumulative Deletion Metrics**: Persists total cleaning statistics across browser restarts using `chrome.storage.local`.
@@ -51,7 +51,7 @@ vault-clean/
 │   └── vault-clean.css           # Design tokens, variables & layout reset
 │
 ├── src/
-│   ├── config/                   # Constants, endpoints, timings, selectors, flags
+│   ├── config/                   # Constants, timings, selectors, flags
 │   ├── core/                     # State store, pub/sub event bus, messaging schemas, secure bridge
 │   ├── services/                 # REST client, rate limiters, storage abstractions, task queues
 │   ├── observers/                # SPA Route interceptors & DOM mutation observers
@@ -60,7 +60,6 @@ vault-clean/
 │
 └── entrypoints/
     ├── isolated-loader.js        # MV3 dynamic ES module loader for the isolated world
-    ├── main-loader.js            # MV3 dynamic ES module loader for the main world
     ├── main-hook.js              # MAIN world network request interceptor & SPA route hook
     └── isolated-content.js       # ISOLATED world application bootstrapper
 ```

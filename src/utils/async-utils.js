@@ -65,42 +65,6 @@ export function calculateBackoffDelay(
   return Math.max(baseDelay, Math.floor(cappedBackoff + randomOffset));
 }
 
-/**
- * Wraps a promise execution with a mandatory timeout threshold.
- * @template T
- * @param {Promise<T>} promise - Target promise to execute.
- * @param {number} timeoutMs - Timeout limit in milliseconds.
- * @param {string} [timeoutMessage='Operation timed out.'] - Custom error message.
- * @returns {Promise<T>} Promise resolving with original payload or rejecting on timeout.
- */
-export function withTimeout(promise, timeoutMs, timeoutMessage = 'Operation timed out.') {
-  const duration = Math.max(0, Number(timeoutMs) || 0);
-
-  return new Promise((resolve, reject) => {
-    let timer = null;
-
-    timer = setTimeout(() => {
-      timer = null;
-      reject(new Error(`[VaultClean:AsyncUtils] ${timeoutMessage}`));
-    }, duration);
-
-    promise
-      .then((res) => {
-        if (timer !== null) {
-          clearTimeout(timer);
-          timer = null;
-        }
-        resolve(res);
-      })
-      .catch((err) => {
-        if (timer !== null) {
-          clearTimeout(timer);
-          timer = null;
-        }
-        reject(err);
-      });
-  });
-}
 
 /**
  * Repeatedly polls a predicate function until it returns a truthy value or times out.

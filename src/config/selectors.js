@@ -25,12 +25,35 @@ export const HOST_SELECTORS = Object.freeze({
     'nav ul li a'
   ]),
 
-  /** Individual conversation item rows or cards in library view */
+  /** Individual library file row elements (data-page-table-row-item) */
   LIBRARY_ITEMS: Object.freeze([
-    'div[data-testid^="history-item"]',
-    'table tbody tr',
-    'div.group.relative[role="row"]',
-    'main div.flex.flex-col div.border-b'
+    '[data-page-table-row-item="true"] [data-page-table-selectable-row="true"]'
+  ]),
+
+  /** Library file token checkbox bridges (artifact-checkbox-bridge-libfile_*) */
+  LIBRARY_FILE_TOKEN_BUTTONS: Object.freeze([
+    'button[data-testid^="artifact-checkbox-bridge-libfile_"]'
+  ]),
+
+  /** Library toolbar controls container (indicates page is loaded) */
+  LIBRARY_TOOLBAR: Object.freeze([
+    '[data-testid="artifacts-surface-library-toolbar-controls"]',
+    '[data-testid="artifacts-surface-top-controls"]'
+  ]),
+
+  /** Delete button candidates (visible buttons with delete/trash/remove text) */
+  DELETE_ACTION_BUTTONS: Object.freeze([
+    'button'
+  ]),
+
+  /** Delete confirmation button inside the confirmation dialog */
+  DELETE_CONFIRM_BTN: Object.freeze([
+    '[data-testid="confirm-delete-recall-file-button"]'
+  ]),
+
+  /** Scroll root element for the library page */
+  SCROLL_ROOT: Object.freeze([
+    '[data-scroll-root]'
   ]),
 
   /** Context menu or ellipsis action trigger buttons on conversation rows */
@@ -39,13 +62,6 @@ export const HOST_SELECTORS = Object.freeze({
     'button[id^="radix-"]',
     'button.aria-expanded-false',
     'button[aria-haspopup="menu"]'
-  ]),
-
-  /** Delete confirmation modal overlay trigger / confirm button */
-  DELETE_CONFIRM_BTN: Object.freeze([
-    'div[role="dialog"] button.btn-danger',
-    'div[role="dialog"] button[aria-label="Delete"]',
-    'div[role="dialog"] button:has(div:contains("Delete"))'
   ]),
 
   /** Current user profile button / user menu container in sidebar */

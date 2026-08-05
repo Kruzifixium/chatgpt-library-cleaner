@@ -8,18 +8,18 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform var(--vc-transition-fast);
 }
 
 .vc-panel-header {
-  padding: 16px 20px;
+  padding: var(--vc-space-4) var(--vc-space-5);
   background: rgba(255, 255, 255, 0.03);
   border-bottom: 1px solid var(--vc-border-color);
   font-weight: 600;
   font-size: 16px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--vc-text-primary);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,43 +27,44 @@
 }
 
 .vc-panel-body {
-  padding: 20px;
+  padding: var(--vc-space-5);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--vc-space-4);
 }
 
 .vc-status-card {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: var(--vc-border-radius-sm);
+  padding: var(--vc-space-4);
 }
 
 .vc-progress-bar {
-  height: 8px;
+  height: var(--vc-space-2);
   background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
+  border-radius: var(--vc-space-1);
   overflow: hidden;
-  margin: 12px 0;
+  margin: var(--vc-space-3) 0;
 }
 
 .vc-progress-fill {
-  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  height: 100%;
+  background: linear-gradient(90deg, var(--vc-primary-color), #8b5cf6);
   transition: width 0.3s ease;
 }
 
 .vc-log-viewer {
   background: rgba(0, 0, 0, 0.4);
-  border-radius: 8px;
-  padding: 12px;
+  border-radius: var(--vc-border-radius-sm);
+  padding: var(--vc-space-3);
   height: 120px;
   overflow-y: auto;
   font-family: 'Fira Code', 'Courier New', Courier, monospace;
   font-size: 11px;
   color: var(--vc-text-secondary);
   scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,0.2) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 .vc-log-viewer::-webkit-scrollbar {
@@ -76,19 +77,29 @@
 }
 
 .vc-log-entry {
-  margin-bottom: 4px;
+  margin-bottom: var(--vc-space-1);
   line-height: 1.4;
 }
 
-button {
+/*
+  Scoped instead of a bare `button` selector so this stylesheet can't
+  leak into anything outside the panel if isolation is ever weakened
+  (e.g. slotted content, a future non-shadow fallback, etc).
+*/
+.vc-btn {
   border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
+  border-radius: var(--vc-border-radius-sm);
+  padding: 10px var(--vc-space-4);
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
   color: white;
+}
+
+.vc-btn:focus-visible {
+  outline: 2px solid var(--vc-focus-ring);
+  outline-offset: 2px;
 }
 
 .vc-btn-primary {
@@ -115,7 +126,8 @@ button {
   transform: translateY(-1px);
 }
 
-.vc-is-disabled, button:disabled {
+.vc-is-disabled,
+.vc-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none !important;

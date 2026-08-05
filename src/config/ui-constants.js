@@ -32,11 +32,9 @@ export const UI_CLASSES = Object.freeze({
   PROGRESS_FILL: 'vc-progress-fill',
   LOG_VIEWER: 'vc-log-viewer',
   LOG_ENTRY: 'vc-log-entry',
-  MODAL_OVERLAY: 'vc-modal-overlay',
-  MODAL_DIALOG: 'vc-modal-dialog',
-  BTN_PRIMARY: 'vc-btn-primary',
-  BTN_DANGER: 'vc-btn-danger',
-  BTN_SECONDARY: 'vc-btn-secondary',
+  BTN_PRIMARY: 'vc-btn vc-btn-primary',
+  BTN_DANGER: 'vc-btn vc-btn-danger',
+  BTN_SECONDARY: 'vc-btn vc-btn-secondary',
   IS_VISIBLE: 'vc-is-visible',
   IS_DRAGGING: 'vc-is-dragging',
   IS_DISABLED: 'vc-is-disabled'
@@ -62,9 +60,7 @@ export const UI_Z_INDEX = Object.freeze({
   /** Base root overlay z-index layer */
   ROOT_OVERLAY: 2147483640,
   /** Floating control panel z-index layer */
-  FLOATING_PANEL: 2147483645,
-  /** Modal confirmation dialog z-index layer */
-  CONFIRMATION_MODAL: 2147483647
+  FLOATING_PANEL: 2147483645
 });
 
 /**
@@ -76,6 +72,6 @@ export const UI_LAYOUT = Object.freeze({
   PANEL_WIDTH_PX: 380,
   PANEL_MIN_HEIGHT_PX: 240,
   PANEL_MAX_HEIGHT_PX: 600,
-  DEFAULT_OFFSET_TOP_PX: 20,
+  DEFAULT_OFFSET_BOTTOM_PX: 20,
   DEFAULT_OFFSET_RIGHT_PX: 20
 });
