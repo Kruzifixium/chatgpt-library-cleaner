@@ -40,7 +40,7 @@ class ArchiveCatalog:
                 """
                 select fts.path, c.category, c.size_bytes, c.sha256
                 from text_fts fts
-                join contents c on c.canonical_path = fts.path
+                join contents c on c.id = fts.rowid
                 where text_fts match ?
                 limit ?
                 """,

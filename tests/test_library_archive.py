@@ -48,6 +48,10 @@ class ArchiveCatalogTests(unittest.TestCase):
         create virtual table text_fts using fts5(path, text);
         """)
         con.executemany(
+            "insert into snapshots values (?,?)",
+            [(1, "snap-a"), (2, "snap-b")],
+        )
+        con.executemany(
             "insert into contents values (?,?,?,?,?,?,?)",
             [
                 (1, "abc123", 10, ".txt", "text", str(root / "Content/text/notes.txt"), "notes.txt"),
@@ -102,6 +106,17 @@ class ArchiveCatalogTests(unittest.TestCase):
             result = ArchiveCatalog(db).verify()
             self.assertTrue(result["integrity_ok"])
             self.assertEqual(result["missing_canonical"], 0)
+
+    def test_provenance_returns_all_snapshot_paths_for_content(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            db = self.make_db(root)
+            rows = ArchiveCatalog(db).locate("abc123")
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(
+                {(r["snapshot"], r["relative_path"]) for r in rows},
+                {("snap-a", "notes.txt"), ("snap-b", "renamed.txt")},
+            )
 
 
 if __name__ == "__main__":
