@@ -15,6 +15,22 @@ class ArchiveCatalogTests(unittest.TestCase):
         db = root / "archive.db"
         con = sqlite3.connect(db)
         con.executescript("""
+        create table chats (
+            id text primary key,
+            title text not null,
+            created text,
+            last_used text,
+            where_location text,
+            project text,
+            archived text,
+            pinned text,
+            queued text,
+            new_title text,
+            move_to text,
+            protected text,
+            read text,
+            source_path text not null
+        );
         create table snapshots (
             id integer primary key,
             name text not null
@@ -137,6 +153,26 @@ class ArchiveCatalogTests(unittest.TestCase):
             ).fetchone()
             con.close()
             self.assertEqual(row, ("abc", "Test Chat", "KONTOR", "true"))
+
+    def test_project_list_returns_grouped_chat_counts(self):
+        from library_archive import project_list
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            db = self.make_db(root)
+            con = sqlite3.connect(db)
+            con.executemany(
+                "insert into chats (id,title,project,source_path) values (?,?,?,?)",
+                [
+                    ("a","A","KONTOR","x"),
+                    ("b","B","KONTOR","x"),
+                    ("c","C","","x"),
+                ],
+            )
+            con.commit()
+            con.close()
+            rows = project_list(db)
+            self.assertEqual(rows[0], {"project": "KONTOR", "count": 2})
+            self.assertIn({"project": "<none>", "count": 1}, rows)
 
 
 if __name__ == "__main__":

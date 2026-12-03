@@ -141,6 +141,21 @@ class ArchiveCatalog:
                 "missing_canonical": missing,
             }
 
+def project_list(database):
+    con = sqlite3.connect(Path(database).expanduser().resolve())
+    rows = con.execute(
+        """
+        select case when project='' then '<none>' else project end as project,
+               count(*) as count
+        from chats
+        group by project
+        order by count desc, project
+        """
+    )
+    result = [{"project": row[0], "count": row[1]} for row in rows]
+    con.close()
+    return result
+
 def import_chat_index(database, csv_path):
     database = Path(database).expanduser().resolve()
     csv_path = Path(csv_path).expanduser().resolve()
@@ -226,6 +241,8 @@ def main():
     p.add_argument("query")
     p.add_argument("--limit", type=int, default=50)
 
+    sub.add_parser("projects")
+
     p = sub.add_parser("import-chats")
     p.add_argument("csv_path")
 
@@ -253,6 +270,8 @@ def main():
         result = catalog.search(args.query, args.limit)
     elif args.command == "chat-search":
         result = catalog.search_chats(args.query, args.limit)
+    elif args.command == "projects":
+        result = project_list(args.db)
     elif args.command == "import-chats":
         result = import_chat_index(args.db, args.csv_path)
     elif args.command == "list":
