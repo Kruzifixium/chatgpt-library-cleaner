@@ -118,6 +118,26 @@ class ArchiveCatalogTests(unittest.TestCase):
                 {("snap-a", "notes.txt"), ("snap-b", "renamed.txt")},
             )
 
+    def test_import_chat_index_preserves_chat_metadata(self):
+        from library_archive import import_chat_index
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            db = self.make_db(root)
+            csv_path = root / "chats.csv"
+            csv_path.write_text(
+                "id,title,created,last_used,where,project,archived,pinned\n"
+                "abc,Test Chat,2026-11-01T00:00:00Z,2026-11-02T00:00:00Z,main,KONTOR,,true\n",
+                encoding="utf-8",
+            )
+            stats = import_chat_index(db, csv_path)
+            self.assertEqual(stats["rows"], 1)
+            con = sqlite3.connect(db)
+            row = con.execute(
+                "select id,title,project,pinned from chats where id='abc'"
+            ).fetchone()
+            con.close()
+            self.assertEqual(row, ("abc", "Test Chat", "KONTOR", "true"))
+
 
 if __name__ == "__main__":
     unittest.main()
