@@ -135,6 +135,28 @@ To enable detailed diagnostic logs in the browser console or the floating UI log
 
 ---
 
+## 🗃️ Local Archive Organizer
+
+Vault Clean also ships a small, dependency-free Python CLI for the local ChatGPT Library archive built outside the browser extension.
+
+Default database:
+
+```
+~/Library/Archive/ChatGPT/Library-Archive/DB/archive.db
+```
+
+Examples:
+
+```bash
+python3 tools/library_archive.py stats
+python3 tools/library_archive.py search PianoX --limit 20
+python3 tools/library_archive.py list --category image --limit 100
+python3 tools/library_archive.py locate <sha256>
+python3 tools/library_archive.py verify
+```
+
+The archive database and asset files are intentionally **not** stored in GitHub. GitHub stores the organizer code, tests and documentation; the local machine stores the actual library content.
+
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for details.
